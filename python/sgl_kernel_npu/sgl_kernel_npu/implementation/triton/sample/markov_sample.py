@@ -13,11 +13,12 @@ import triton.language as tl
 from sgl_kernel_npu.implementation.triton.utils.triton_utils import (
     get_device_properties,
 )
+from sgl_kernel_npu.operators.utils.generation import Generation, get_hardware
 
-# A 1024-word tile keeps the live Philox and reduction vectors within UB.
+# The larger arch35 tile reduces the number of loop iterations per vector core.
+# Keep the smaller tile on arch22 to fit the live Philox and reduction vectors.
 _BLOCK = 1024
-# Without Philox temporaries, larger tiles reduce the number of partials on A3.
-_PRECOMPUTED_BLOCK = 4096
+_WIDE_BLOCK = 4096
 _NO_INDEX = tl.constexpr(2147483647)
 # 2**-32: maps a 32-bit Philox word to a uniform in (0, 1].
 _UNIFORM_SCALE = tl.constexpr(2.3283064365386963e-10)
@@ -210,11 +211,12 @@ def _launch_partial(
     # Returns the [rows, parts * 2] (value, index bits) candidates of each block.
     rows, padded = base_logits.shape
     # The padded width fixes the transport shape on every rank; WIDTH masks padding.
-    block = (
-        _BLOCK
-        if exp_noise is None
-        else min(_PRECOMPUTED_BLOCK, triton.next_power_of_2(padded))
-    )
+    if exp_noise is not None:
+        block = min(_WIDE_BLOCK, triton.next_power_of_2(padded))
+    elif padded >= _WIDE_BLOCK and get_hardware().generation is Generation.ARCH35:
+        block = _WIDE_BLOCK
+    else:
+        block = _BLOCK
     parts = triton.cdiv(padded, block)
     assert parts > 0
     partial = torch.empty(

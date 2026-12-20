@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/python3.12.13/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/src7
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, mock-3.17.0, asyncio-1.5.0, cov-7.1.0, xdist-3.6.1, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 39 items
+
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape0-bf16-bf16] PASSED [  2%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape0-fp8-fp8] PASSED [  5%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape0-fp8-fp4] PASSED [  7%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape0-fp4-fp4] PASSED [ 10%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape1-bf16-bf16] PASSED [ 12%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape1-fp8-fp8] PASSED [ 15%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape1-fp8-fp4] PASSED [ 17%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape1-fp4-fp4] PASSED [ 20%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape2-bf16-bf16] PASSED [ 23%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape2-fp8-fp8] PASSED [ 25%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape2-fp8-fp4] PASSED [ 28%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_nt[auto-vs-torch_native-shape2-fp4-fp4] PASSED [ 30%]
+tests/python/operators/matmul/test_gemm_nt.py::test_einsum_bhr_hdr[auto-vs-torch_native-bf16-shape0] PASSED [ 33%]
+tests/python/operators/matmul/test_gemm_nt.py::test_einsum_bhr_hdr[auto-vs-torch_native-bf16-shape1] PASSED [ 35%]
+tests/python/operators/matmul/test_gemm_nt.py::test_einsum_bhr_hdr[auto-vs-torch_native-fp8-shape0] PASSED [ 38%]
+tests/python/operators/matmul/test_gemm_nt.py::test_einsum_bhr_hdr[auto-vs-torch_native-fp8-shape1] PASSED [ 41%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_invalid_group_layout[auto-vs-torch_native] PASSED [ 43%]
+tests/python/operators/matmul/test_gemm_nt.py::test_gemm_invalid_scales[auto-vs-torch_native] PASSED [ 46%]
+tests/python/operators/matmul/test_gemm_nt.py::test_fp4_reference[auto-vs-torch_native] PASSED [ 48%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape0-None-fp8] PASSED [ 51%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape0-None-fp4] PASSED [ 53%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape1-None-fp8] PASSED [ 56%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape1-None-fp4] PASSED [ 58%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape2-8-fp8] PASSED [ 61%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape2-8-fp4] PASSED [ 64%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape3-16-fp8] PASSED [ 66%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape3-16-fp4] PASSED [ 69%]
+tests/python/operators/indexer/test_mqa_logits.py::test_sparse_tail_and_padding[auto-vs-torch_native] PASSED [ 71%]
+tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_logits[auto-vs-torch_native-shape0-fp8] PASSED [ 74%]
+tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_logits[auto-vs-torch_native-shape0-fp4] PASSED [ 76%]
+tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_logits[auto-vs-torch_native-shape1-fp8] PASSED [ 79%]
+tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_logits[auto-vs-torch_native-shape1-fp4] PASSED [ 82%]
+tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_invalid_cache[auto-vs-torch_native] PASSED [ 84%]
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_invalid_bounds[auto-vs-torch_native] PASSED [ 87%]
+tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-torch_native-False-shape0] PASSED [ 89%]
+tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-torch_native-False-shape1] PASSED [ 92%]
+tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-torch_native-True-shape0] PASSED [ 94%]
+tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-torch_native-True-shape1] PASSED [ 97%]
+tests/python/operators/moe/test_bf16_mega_gate.py::test_gate_bias_only_affects_ranking[auto-vs-torch_native] PASSED [100%]
+
+======================== 39 passed, 1 warning in 39.57s ========================

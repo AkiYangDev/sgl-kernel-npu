@@ -1,0 +1,8 @@
+ssssssssssssssss...sssssssssssss..ssss.                                  [100%]
+=============================== warnings summary ===============================
+tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_invalid_cache[auto-vs-torch_native]
+  /usr/local/python3.12.13/lib/python3.12/site-packages/torch/utils/_device.py:109: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 33 skipped, 1 warning in 4.74s

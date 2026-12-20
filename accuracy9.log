@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/python3.12.13/bin/python3
 cachedir: .pytest_cache
-rootdir: /work/src7
+rootdir: /work/op9
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, mock-3.17.0, asyncio-1.5.0, cov-7.1.0, xdist-3.6.1, anyio-4.16.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -47,4 +47,4 @@ tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-t
 tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-torch_native-True-shape1] PASSED [ 97%]
 tests/python/operators/moe/test_bf16_mega_gate.py::test_gate_bias_only_affects_ranking[auto-vs-torch_native] PASSED [100%]
 
-======================== 39 passed, 1 warning in 39.57s ========================
+================== 39 passed, 1 warning in 250.53s (0:04:10) ===================

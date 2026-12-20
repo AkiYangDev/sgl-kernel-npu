@@ -1,0 +1,17 @@
+matmul.gemm_nt tasks 5 counts [5] sum/active 3.6838 CSV 3.684
+matmul.gemm_nt tasks 15 counts [10, 5] sum/active 10.092 CSV 10.092
+matmul.gemm_nt tasks 15 counts [10, 5] sum/active 11.4358 CSV 11.436
+matmul.gemm_nt tasks 15 counts [10, 5] sum/active 9.6544 CSV 9.654
+matmul.gemm_nt tasks 5 counts [5] sum/active 10.8064 CSV 10.806
+matmul.gemm_nt tasks 15 counts [5, 5, 5] sum/active 14.7074 CSV 14.707
+matmul.gemm_nt tasks 15 counts [5, 5, 5] sum/active 14.8578 CSV 14.858
+matmul.gemm_nt tasks 15 counts [5, 5, 5] sum/active 14.28 CSV 14.280
+matmul.einsum_bhr_hdr tasks 5 counts [5] sum/active 7.9886 CSV 7.989
+matmul.einsum_bhr_hdr tasks 15 counts [10, 5] sum/active 14.0048 CSV 14.005
+indexer.mqa_logits tasks 15 counts [10, 5] sum/active 43.381 CSV 43.381
+indexer.mqa_logits tasks 15 counts [10, 5] sum/active 42.9794 CSV 42.979
+indexer.mqa_logits tasks 10 counts [5, 5] sum/active 41.8544 CSV 41.854
+indexer.mqa_logits tasks 10 counts [5, 5] sum/active 32.663 CSV 32.663
+indexer.paged_mqa_logits tasks 15 counts [5, 5, 5] sum/active 16.212 CSV 16.212
+indexer.paged_mqa_logits tasks 15 counts [5, 5, 5] sum/active 14.1702 CSV 14.170
+moe.bf16_mega_gate tasks 5 counts [5] sum/active 10.7856 CSV 10.786

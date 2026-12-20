@@ -5,4 +5,4 @@ tests/python/operators/indexer/test_mqa_logits.py::test_paged_mqa_invalid_cache[
     return func(*args, **kwargs)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-6 passed, 33 skipped, 1 warning in 4.74s
+6 passed, 33 skipped, 1 warning in 6.47s

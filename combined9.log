@@ -1,0 +1,23 @@
+Provider 0.1.6+sgl.ep8 CANN 9.3.0.P256 / Ascend950DT_9582 32 AI cores
+Python 3.12.13 torch 2.10.0+cpu torch_npu 2.10.0.post7
+....                                                                     [100%]
+4 passed, 6 deselected in 3.24s
+Single-rank numeric smoke test, six distinct local experts per token
+/usr/local/python3.12.13/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+scale=None : 64/64 routing masks match CPU exactly (BF16)
+scale=1.0 : 64/64 routing masks match CPU exactly (BF16)
+scale=1.5 : 64/64 routing masks match CPU exactly (BF16)
+Provider 0.1.6+sgl.ep8.ops CANN 9.3.0.P256 / Ascend950DT_9582 32 AI cores
+Python 3.12.13 torch 2.10.0+cpu torch_npu 2.10.0.post7
+....                                                                     [100%]
+4 passed, 6 deselected in 3.26s
+Single-rank numeric smoke test, six distinct local experts per token
+/usr/local/python3.12.13/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+scale=None : 64/64 routing masks match CPU exactly (BF16)
+scale=1.0 : 64/64 routing masks match CPU exactly (BF16)
+scale=1.5 : 64/64 routing masks match CPU exactly (BF16)
+.......................................                                  [100%]
+39 passed, 1 warning in 250.90s (0:04:10)
+shifted mHC -> BF16 GEMM -> shifted mHC passed

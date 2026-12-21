@@ -1,0 +1,14 @@
+sgl-kernel-npu b3 d17dcd4d4a0a31e759ce80926d6dd8192d410d52
+version=9.3.0-beta.2
+CPLUS_INCLUDE_PATH=/usr/include/c++/11:/usr/include/aarch64-linux-gnu/c++/11
+torch 2.13.0+cpu torch_npu 2.13.0
+/work/b3/site/deep_gemm/__init__.py 0.1.6+sgl.ep8.ops AI cores 28
+/work/b3/site/sgl_kernel_npu/__init__.py
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+tests/python/operators/indexer/test_mqa_logits.py::test_mqa_logits[auto-vs-torch_native-shape0-None-fp8]
+  /usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_device.py:122: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+39 passed, 1 warning in 195.87s (0:03:15)

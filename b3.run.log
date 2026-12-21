@@ -1,0 +1,40 @@
+sgl-kernel-npu b3 d17dcd4d4a0a31e759ce80926d6dd8192d410d52
+version=9.3.0-beta.2
+torch 2.13.0+cpu torch_npu 2.13.0
+/work/b3/site/deep_gemm/__init__.py 0.1.6+sgl.ep8.ops
+/work/b3/site/sgl_kernel_npu/__init__.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/python3.12.16/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/b3
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_fp8_fp4_mega_moe_registration PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_missing_provider PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options0] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options1] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options2] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_fp8_fp4_mega_moe_ep8 <frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+[W1221 02:53:47.067421420 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:52.917382430 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.513829990 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.578841180 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.625595010 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.648212880 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.666444180 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.671641320 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:53:53.700875710 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+EP8 active_cores=28
+EP8 rows=1 scales=(None, 1.0, 1.5) matched BF16 CPU reference
+EP8 rows=257 scales=(None, 1.0, 1.5) matched BF16 CPU reference
+EP8 rows=288 scales=(None, 1.0, 1.5) matched BF16 CPU reference
+EP8 rows=224 scales=(None, 1.0, 1.5) matched BF16 CPU reference
+EP8 rows=512 scales=(None, 1.0, 1.5) matched BF16 CPU reference
+EP8 rows=2048 scales=(None, 1.0, 1.5) matched BF16 CPU reference
+PASSED
+
+========================= 6 passed in 69.46s (0:01:09) =========================

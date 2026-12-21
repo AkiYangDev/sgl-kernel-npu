@@ -1,0 +1,21 @@
+[W1221 02:28:03.865061650 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:14.802203930 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:14.925094590 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:14.073073380 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+run_deepgemm_moe /work/ref1603/python/sglang/srt/hardware_backend/npu/moe/deepgemm_moe.py
+fp8_fp4_mega_moe /work/cleanpkg/sgl_kernel_npu/operators/moe/fp8_fp4_mega_moe.py
+fp8_fp4_mega_moe /work/unified/deep_gemm/mega/inference.py
+[W1221 02:28:14.146444880 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:14.195310760 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:14.233367990 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:14.302364610 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:28:15.401508990 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+EP8 cores per device: 28
+PASS EP8 rows=1 post_scale=1.0 BF16 exact match on all ranks
+PASS EP8 rows=1 post_scale=1.5 BF16 exact match on all ranks
+PASS EP8 rows=288 post_scale=1.0 BF16 exact match on all ranks
+PASS EP8 rows=288 post_scale=1.5 BF16 exact match on all ranks
+PASS EP8 rows=512 post_scale=1.0 BF16 exact match on all ranks
+PASS EP8 rows=512 post_scale=1.5 BF16 exact match on all ranks

@@ -1,0 +1,5 @@
+External DeepGEMM-Ascend 2b60f68 /work/provider57/deep_gemm/__init__.py
+Device AI cores 28
+PASS upstream Python dispatch to native boundary (native call mocked)
+PASS unsupported keyword rejected: shared_routed_post_scale
+PASS unsupported keyword rejected: num_ai_cores

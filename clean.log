@@ -1,0 +1,47 @@
+sgl-project/sgl-kernel-npu 042521686bc6f2def5c173ec95808fc91bc3d1b4
+version=9.3.0-beta.2
+Processing ./output/sgl_kernel_npu-2026.11.0.post4-1_refactor_3510_custom_e9c8e2368c-cp312-cp312-linux_aarch64.whl
+Installing collected packages: sgl-kernel-npu
+Successfully installed sgl-kernel-npu-2026.11.0.post4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+/work/cleanpkg/sgl_kernel_npu/__init__.py
+.....s                                                                   [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/operators/moe/test_fp8_fp4_mega_moe.py:73: install DeepGEMM-Ascend to run EP8
+5 passed, 1 skipped in 3.03s
+External DeepGEMM /work/dg0/deep_gemm/__init__.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/python3.12.16/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/clean
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_fp8_fp4_mega_moe_registration PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_missing_provider PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options0] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options1] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options2] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_fp8_fp4_mega_moe_ep8 <frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+[W1221 02:19:39.627897140 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.596467910 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.735560920 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.839902570 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.853258660 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.869809180 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.881975520 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.950287530 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:19:46.968271400 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+EP8 active_cores=28
+EP8 rows=1 matched BF16 CPU reference
+EP8 rows=257 matched BF16 CPU reference
+EP8 rows=288 matched BF16 CPU reference
+EP8 rows=224 matched BF16 CPU reference
+EP8 rows=512 matched BF16 CPU reference
+EP8 rows=2048 matched BF16 CPU reference
+PASSED
+
+============================== 6 passed in 22.81s ==============================

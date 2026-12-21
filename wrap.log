@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/python3.12.16/bin/python3
+cachedir: .pytest_cache
+rootdir: /work/src
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_fp8_fp4_mega_moe_registration PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_missing_provider PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options0] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options1] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_forward_only_requested_options[options2] PASSED
+tests/python/operators/moe/test_fp8_fp4_mega_moe.py::test_fp8_fp4_mega_moe_ep8 <frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+[W1221 02:09:40.844260980 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.750415690 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.893185790 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.096473530 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.110225180 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.116396940 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.139101920 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.151295860 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:09:45.151470530 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+EP8 active_cores=28
+EP8 rows=1 matched BF16 CPU reference
+EP8 rows=257 matched BF16 CPU reference
+EP8 rows=288 matched BF16 CPU reference
+EP8 rows=224 matched BF16 CPU reference
+EP8 rows=512 matched BF16 CPU reference
+EP8 rows=2048 matched BF16 CPU reference
+PASSED
+
+============================== 6 passed in 28.51s ==============================
+[W1221 02:10:07.884058620 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.433670830 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.897189390 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.016929840 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.078318300 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.082338490 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.096565710 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.100935260 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:10:12.102508090 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+deep_gemm=/work/site/deep_gemm/__init__.py active_cores=28 op=<function fp8_fp4_mega_moe at 0xffff6b2199e0>
+Both routing modes matched the CPU reference for all 64 masks
+EP8 target/draft/target CPU reference passed
+rows=288 rank=0 median_us={20: 787.48, 28: 825.04}
+rows=224 rank=0 median_us={20: 749.71, 28: 751.96}
+rows=512 rank=0 median_us={20: 914.23, 28: 983.65}
+rows=2048 rank=0 median_us={20: 2393.21, 28: 2369.97}

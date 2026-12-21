@@ -1,0 +1,30 @@
+sgl-kernel-npu d3395a046ec779a9fb710c568514159371f59d5d
+EP8 low_latency=true interleave_nz=false post_scale=1.0  JIT cores=20
+EP8 low_latency=true interleave_nz=false post_scale=1.5  JIT cores=20
+EP8 low_latency=true interleave_nz=false post_scale=None JIT cores=20
+EP8 low_latency=true interleave_nz=true  post_scale=1.0  JIT cores=20
+EP8 low_latency=true interleave_nz=true  post_scale=1.5  JIT cores=20
+EP8 low_latency=true interleave_nz=true  post_scale=None JIT cores=20
+PASS: all six low-latency EP8 specializations selected 20 AI cores.
+[W1221 02:52:50.695746170 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.018330120 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.053541570 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.220752850 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.222360150 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.253749290 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.267319340 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:55.273340890 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:56.402792180 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+deep_gemm=/work/n3/site/deep_gemm/__init__.py active_cores=28 op=<function fp8_fp4_mega_moe at 0xffff8cecd580>
+Both routing modes matched the CPU reference for all 64 masks
+EP8 target/draft/target CPU reference passed
+PASS EP8 rows=288 scale=None default/20/28 BF16 equal, rank=0 median_us={20: 791.67, 28: 823.03}
+PASS EP8 rows=288 scale=1.5 default/20/28 BF16 equal, rank=0 median_us={20: 799.9, 28: 818.3}
+PASS EP8 rows=224 scale=None default/20/28 BF16 equal, rank=0 median_us={20: 741.0, 28: 758.43}
+PASS EP8 rows=224 scale=1.5 default/20/28 BF16 equal, rank=0 median_us={20: 741.89, 28: 746.39}
+PASS EP8 rows=512 scale=None default/20/28 BF16 equal, rank=0 median_us={20: 928.34, 28: 987.57}
+PASS EP8 rows=512 scale=1.5 default/20/28 BF16 equal, rank=0 median_us={20: 908.56, 28: 971.6}
+PASS EP8 rows=2048 scale=None default/20/28 BF16 equal, rank=0 median_us={20: 2430.85, 28: 2427.18}
+PASS EP8 rows=2048 scale=1.5 default/20/28 BF16 equal, rank=0 median_us={20: 2400.54, 28: 2386.12}

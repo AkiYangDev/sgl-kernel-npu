@@ -1,0 +1,8 @@
+sgl-kernel-npu d3395a046ec779a9fb710c568514159371f59d5d
+EP8 low_latency=true interleave_nz=false post_scale=1.0  JIT cores=20
+EP8 low_latency=true interleave_nz=false post_scale=1.5  JIT cores=20
+EP8 low_latency=true interleave_nz=false post_scale=None JIT cores=20
+EP8 low_latency=true interleave_nz=true  post_scale=1.0  JIT cores=20
+EP8 low_latency=true interleave_nz=true  post_scale=1.5  JIT cores=20
+EP8 low_latency=true interleave_nz=true  post_scale=None JIT cores=20
+PASS: all six low-latency EP8 specializations selected 20 AI cores.

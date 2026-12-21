@@ -1,0 +1,23 @@
+sgl-kernel-npu n3 d3395a046ec779a9fb710c568514159371f59d5d
+Ascend/sglang 33416ea0afe8aa86497e400e0abb9e63dc3ac5e0
+[W1221 02:52:25.443539330 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+run_deepgemm_moe /work/ref1603/python/sglang/srt/hardware_backend/npu/moe/deepgemm_moe.py
+fp8_fp4_mega_moe /work/n3/site/sgl_kernel_npu/operators/moe/fp8_fp4_mega_moe.py
+fp8_fp4_mega_moe /work/n3/site/deep_gemm/mega/inference.py
+[W1221 02:52:35.033864190 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:35.192677470 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:35.322916430 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:35.330191990 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:35.344104490 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:35.346201800 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:36.351038760 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 02:52:36.388959430 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+EP8 cores per device: 28
+PASS EP8 rows=1 post_scale=1.0 BF16 exact match on all ranks
+PASS EP8 rows=1 post_scale=1.5 BF16 exact match on all ranks
+PASS EP8 rows=288 post_scale=1.0 BF16 exact match on all ranks
+PASS EP8 rows=288 post_scale=1.5 BF16 exact match on all ranks
+PASS EP8 rows=512 post_scale=1.0 BF16 exact match on all ranks
+PASS EP8 rows=512 post_scale=1.5 BF16 exact match on all ranks

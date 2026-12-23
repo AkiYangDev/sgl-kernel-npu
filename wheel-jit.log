@@ -1,0 +1,11 @@
+Processing ./output/sgl_deepgemm_ascend-0.1.6+sgl.a86a44ca72e2-cp312-cp312-linux_aarch64.whl
+Installing collected packages: sgl-deepgemm-ascend
+Successfully installed sgl-deepgemm-ascend-0.1.6+sgl.a86a44ca72e2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ll20 OK
+ur32 OK
+ht28 OK
+orig32 OK
+htScale28 OK
+plain20 OK
+a4 OK

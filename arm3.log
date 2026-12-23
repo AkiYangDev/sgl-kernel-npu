@@ -1,0 +1,48 @@
+Processing ./deps/tree_sitter-0.25.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+Processing ./deps/tree_sitter_cpp-0.23.4-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+Installing collected packages: tree-sitter-cpp, tree-sitter
+
+Successfully installed tree-sitter-0.25.2 tree-sitter-cpp-0.23.4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+Building DeepGEMM-Ascend at a86a44ca72e266bc5b4ad2605da2b48f22d038b8
+.pyi file generated: deep_gemm/_C.pyi
+In file included from /p/dg/third-party/deep-jit/include/deep_jit/cache/disk.hpp:12,
+                 from /p/dg/third-party/deep-jit/include/deep_jit/runtime/runtime.hpp:8,
+                 from /p/dg/third-party/deep-jit/include/deep_jit/python_api.hpp:7,
+                 from /tmp/tmp0eodo8ri/pod-sources/csrc/python_api.cpp:5:
+/tmp/tmp0eodo8ri/pod-sources/csrc/apis/../jit_kernels/mega_moe.hpp: In function 'void sgl_deep_gemm_host::launch_mega_moe(const MegaMoEArgs&)':
+/tmp/tmp0eodo8ri/pod-sources/csrc/apis/../jit_kernels/mega_moe.hpp:55:73: warning: comparison of integer expressions of different signedness: 'const int' and 'const uint32_t' {aka 'const unsigned int'} [-Wsign-compare]
+   55 |     DJ_HOST_ASSERT(num_cores > 0 && num_cores <= available && num_cores <= kNumAICores &&
+      |                                                               ~~~~~~~~~~^~~~~~~~~~~~~~
+/p/dg/third-party/deep-jit/include/deep_jit/utils/exception.hpp:189:14: note: in definition of macro 'DJ_HOST_ASSERT'
+  189 |     if (not (cond)) { \
+      |              ^~~~
+/tmp/tmp0eodo8ri/pod-sources/csrc/apis/mega_moe.hpp: In function 'void sgl_deep_gemm_host::mega_moe::fp8_fp4_mega_moe(const at::Tensor&, const std::tuple<at::Tensor, at::Tensor>&, const std::tuple<at::Tensor, at::Tensor>&, const std::optional<std::tuple<at::Tensor, at::Tensor> >&, const std::optional<std::tuple<at::Tensor, at::Tensor> >&, const std::optional<at::Tensor>&, SymmBuffer&, const std::vector<long int>&, const int&, const int&, const int&, const int&, const int&, const int&, const int&, const std::tuple<int, int, int>&, const std::string&, const std::optional<float>&, const bool&, const std::optional<at::Tensor>&, const std::optional<float>&, const std::optional<bool>&, const std::optional<at::Tensor>&, const std::function<void()>&, const std::optional<at::Tensor>&, const std::optional<float>&, const std::optional<int>&)':
+/tmp/tmp0eodo8ri/pod-sources/csrc/apis/mega_moe.hpp:228:47: warning: comparison of integer expressions of different signedness: 'const int' and 'const unsigned int' [-Wsign-compare]
+  228 |     DJ_HOST_ASSERT(rank_idx >= 0 and rank_idx < num_ranks);
+      |                                      ~~~~~~~~~^~~~~~~~~~~
+/p/dg/third-party/deep-jit/include/deep_jit/utils/exception.hpp:189:14: note: in definition of macro 'DJ_HOST_ASSERT'
+  189 |     if (not (cond)) { \
+      |              ^~~~
+/usr/local/python3.12.16/lib/python3.12/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+Looking in indexes: https://pypi.org/simple/
+Processing ./output/sgl_deepgemm_ascend-0.1.6+sgl.a86a44ca72e2-cp312-cp312-linux_aarch64.whl
+Installing collected packages: sgl-deepgemm-ascend
+Successfully installed sgl-deepgemm-ascend-0.1.6+sgl.a86a44ca72e2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+DeepGEMM import OK aarch64 0.1.6+sgl.a86a44ca72e2

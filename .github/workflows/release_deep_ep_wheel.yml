@@ -1,246 +1,98 @@
-name: Release DeepEP Wheel (wheelnext)
-
+name: Build DeepGEMM preview for PR 1283
 on:
-  release:
-    types:
-      - published
-
   workflow_dispatch:
-
-  pull_request:
-    branches:
-      - 'main'
-    paths:
-      - '.github/workflows/release_deep_ep_wheel.yml'
-      - 'build.sh'
-
+permissions:
+  contents: read
 jobs:
-
-  build_deep_ep_wheel_910b:
-    name: build deep_ep wheel (910b)
+  preview:
     strategy:
+      fail-fast: false
       matrix:
-        arch: [x86_64, aarch64]
-        cann_version: [9.0.0]
         include:
-          - arch: x86_64
-            runner: ubuntu-24.04
-          - arch: aarch64
-            runner: ubuntu-24.04-arm
-
+          - runner: ubuntu-24.04
+            arch: x86_64
+            digest: 804212b9c396c4c83c0bf6b2d7cbb74bf2404b2348b3bac7639342bff61a5f63
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+            digest: 601d98625a79b9d9644b574d5aaacc0190c6133c420dd64cc5b12d052fca52ce
     runs-on: ${{ matrix.runner }}
-    container:
-      image: quay.io/ascend/cann:${{ matrix.cann_version }}-910b-ubuntu22.04-py3.11
-
+    timeout-minutes: 45
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Mark repository safe
-        run: |
-          git config --system --add safe.directory ${GITHUB_WORKSPACE}
-
-      - name: Install dependency
-        run: |
-          bash scripts/npu_ci_install_dependency.sh --cann-version ${{ matrix.cann_version }}
-
-      - name: Build DeepEP (910b)
-        run: |
-          env -i PATH=${PATH} bash --login -c "
-            export VERSION=${{ github.event.release.tag_name }} && \
-            export LD_LIBRARY_PATH=${ASCEND_HOME_PATH}/runtime/lib64/stub:${LD_LIBRARY_PATH} && \
-            ./build.sh -a deepep2
-          "
-
-      - name: Repair wheels with auditwheel
-        run: |
-          python3 -m pip install auditwheel patchelf
-          mkdir -p output/repaired
-          for whl in output/deep_ep-*.whl; do
-            auditwheel repair "$whl" -w output/repaired/ \
-              --exclude "libascend*.so" \
-              --exclude "libtorch*.so" \
-              --exclude libplatform.so \
-              --exclude libregister.so \
-              --exclude libge_common_base.so \
-              --exclude libc10.so \
-              --exclude libc_sec.so \
-              --exclude libnnopbase.so \
-              --exclude libprofapi.so \
-              --exclude libgraph_base.so \
-              --exclude libgraph.so \
-              --exclude libexe_graph.so \
-              --exclude libopapi.so \
-              --exclude liberror_manager.so \
-              --exclude libruntime.so \
-              --exclude libmmpa.so
-          done
-          rm -f output/*.whl
-          mv output/repaired/*.whl output/
-          rmdir output/repaired
-          ls output/
-
-      - name: Generate variant wheels
-        env:
-          WHEEL_FILE: output
-          PROJECT_TOML: .github/workflows/scripts/wheel/pyproject.toml
-          OUTPUT_DIR: output/variants
-        run: |
-          pip install build git+https://github.com/wheelnext/variantlib.git --quiet
-          mkdir -p output/variants
-          python3 .github/workflows/scripts/wheel/make_variant.py \
-            -c .github/workflows/scripts/wheel/config.json \
-            -l 910b
-          echo "Generated variant wheels:"
-          ls output/variants/
-
-      - name: Archive wheel
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v6
         with:
-          name: deep-ep-910b-${{ matrix.arch }}-cann${{ matrix.cann_version }}-py3.11-wheel
-          path: output/
-
-
-  build_deep_ep_wheel_a3:
-    name: build deep_ep wheel (a3)
-    strategy:
-      matrix:
-        arch: [x86_64, aarch64]
-        cann_version: [9.0.0]
-        include:
-          - arch: x86_64
-            runner: ubuntu-24.04
-          - arch: aarch64
-            runner: ubuntu-24.04-arm
-
-    runs-on: ${{ matrix.runner }}
-    container:
-      image: quay.io/ascend/cann:${{ matrix.cann_version }}-a3-ubuntu22.04-py3.11
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Mark repository safe
-        run: |
-          git config --system --add safe.directory ${GITHUB_WORKSPACE}
-
-      - name: Install dependency
-        run: |
-          bash scripts/npu_ci_install_dependency.sh --cann-version ${{ matrix.cann_version }}
-
-      - name: Build DeepEP (a3)
-        run: |
-          env -i PATH=${PATH} bash --login -c "
-            export VERSION=${{ github.event.release.tag_name }} && \
-            export LD_LIBRARY_PATH=${ASCEND_HOME_PATH}/runtime/lib64/stub:${LD_LIBRARY_PATH} && \
-            ./build.sh -a deepep
-          "
-
-      - name: Repair wheels with auditwheel
-        run: |
-          python3 -m pip install auditwheel patchelf
-          mkdir -p output/repaired
-          for whl in output/deep_ep-*.whl; do
-            auditwheel repair "$whl" -w output/repaired/ \
-              --exclude "libascend*.so" \
-              --exclude "libtorch*.so" \
-              --exclude libplatform.so \
-              --exclude libregister.so \
-              --exclude libge_common_base.so \
-              --exclude libc10.so \
-              --exclude libc_sec.so \
-              --exclude libnnopbase.so \
-              --exclude libprofapi.so \
-              --exclude libgraph_base.so \
-              --exclude libgraph.so \
-              --exclude libexe_graph.so \
-              --exclude libopapi.so \
-              --exclude liberror_manager.so \
-              --exclude libruntime.so \
-              --exclude libmmpa.so
-          done
-          rm -f output/*.whl
-          mv output/repaired/*.whl output/
-          rmdir output/repaired
-          ls output/
-
-      - name: Generate variant wheels
-        env:
-          WHEEL_FILE: output
-          PROJECT_TOML: .github/workflows/scripts/wheel/pyproject.toml
-          OUTPUT_DIR: output/variants
-        run: |
-          pip install build git+https://github.com/wheelnext/variantlib.git --quiet
-          mkdir -p output/variants
-          python3 .github/workflows/scripts/wheel/make_variant.py \
-            -c .github/workflows/scripts/wheel/config.json \
-            -l a3
-          echo "Generated variant wheels:"
-          ls output/variants/
-
-      - name: Archive wheel
-        uses: actions/upload-artifact@v4
+          ref: 368e8d73765494e465aef2f8ad8dc3139a4fe184
+          persist-credentials: false
+      - uses: actions/checkout@v6
         with:
-          name: deep-ep-a3-${{ matrix.arch }}-cann${{ matrix.cann_version }}-py3.11-wheel
-          path: output/
+          repository: baimangmang3/DeepGEMM-Ascend-public
+          ref: a86a44ca72e266bc5b4ad2605da2b48f22d038b8
+          path: deepgemm-src
+          submodules: true
+          persist-credentials: false
+      - name: Build with the P250 release image and verify the installed wheel
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          df -h /
+          git -C deepgemm-src submodule status
+          image="swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann/cann@sha256:${{ matrix.digest }}"
+          echo "Building $(git rev-parse HEAD) on $(uname -m) with $image"
+          docker pull "$image"
+          docker run --rm -i -v "$PWD:/src" -w /src "$image" bash -se <<'BUILD'
+          export DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PIP_INDEX_URL=https://pypi.org/simple
+          git config --global --add safe.directory /src/deepgemm-src
+          apt-get update -o Acquire::Retries=2
+          apt-get install -y --no-install-recommends build-essential libdw-dev git
+          python3 -m pip install setuptools wheel packaging pybind11 pyyaml decorator scipy attrs psutil
+          python3 -m pip install 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          python3 -m pip install "https://mirrors.huaweicloud.com/ascend/repos/pypi/nightly/torch-npu/torch_npu-2.15.0.dev20261120-cp312-cp312-manylinux_2_28_$(uname -m).whl"
+          python3 -m pip list | grep torch
+          python3 -m pip install tree-sitter==0.25.2 tree-sitter-cpp==0.23.4
+          # DeepJIT needs C++20 <format>. Prefer the native CANN compiler on ARM.
+          hcc="$ASCEND_HOME_PATH/tools/hcc"
+          target="$(uname -m)-target-linux-gnu"
+          if [[ -x "$hcc/bin/$target-g++" ]]; then
+            export CC="$hcc/bin/$target-gcc" CXX="$hcc/bin/$target-g++"
+            export LD_LIBRARY_PATH="$hcc/$target/lib64:${LD_LIBRARY_PATH:-}"
+          elif ! g++ -std=c++20 -x c++ -fsyntax-only - <<< '#include <format>'; then
+            apt-get install -y software-properties-common
+            add-apt-repository -y ppa:ubuntu-toolchain-r/test
+            apt-get install -y g++-13
+            export CC=gcc-13 CXX=g++-13
+          fi
 
+          export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:$ASCEND_HOME_PATH/devlib"
+          TORCH_DEVICE_BACKEND_AUTOLOAD=0 python3 .github/scripts/build_deepgemm.py deepgemm-src output
 
-  generate_and_upload_variant_index:
-    name: generate and upload variant index
-    needs: [build_deep_ep_wheel_910b, build_deep_ep_wheel_a3]
-    if: ${{ github.event_name == 'release' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-24.04
+          # Import from a clean install, outside both source trees.
+          check_dir="$(mktemp -d)"
+          python3 -m pip install --no-deps --target "$check_dir" output/sgl_deepgemm_ascend-*.whl
+          cd "$check_dir"
+          TORCH_DEVICE_BACKEND_AUTOLOAD=1 python3 - <<'PY'
+          import inspect
+          import platform
+          from pathlib import Path
 
-    steps:
-      - name: Download all variant wheels
-        uses: actions/download-artifact@v4
+          import deep_gemm as dg
+
+          package = Path(dg.__file__).parent
+          assert package == Path.cwd() / "deep_gemm"
+          assert dg.SymmBuffer is dg.mega.inference.SymmBuffer
+          assert callable(dg.SymmBuffer.transform_weights)
+          assert callable(dg.transform_weights_for_mega_moe)
+          assert callable(dg.mega_mhc)
+          for kernel in ("mega_mhc", "mega_moe"):
+              assert (package / "include" / "deep_gemm" / f"{kernel}.hpp").is_file()
+          for arg in ("shared_routed_post_scale", "num_ai_cores"):
+              assert arg in inspect.signature(dg.fp8_fp4_mega_moe).parameters
+              assert arg in dg._C.fp8_fp4_mega_moe.__doc__
+          print("DeepGEMM import OK", platform.machine(), dg.__version__)
+          PY
+          sha256sum /src/output/*.whl
+          BUILD
+      - uses: actions/upload-artifact@v6
         with:
-          pattern: 'deep-ep-*-wheel'
-          path: all-wheels/
-          merge-multiple: true
+          name: wheel-${{ matrix.arch }}
+          path: output/*.whl
+          if-no-files-found: error
 
-      - name: Collect variant wheels
-        run: |
-          mkdir -p combined-variants
-          find all-wheels/ -path '*/variants/*.whl' -exec cp {} combined-variants/ \;
-          echo "Combined variant wheels:"
-          ls combined-variants/
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Generate combined variant index
-        run: |
-          pip install git+https://github.com/wheelnext/variantlib.git --quiet
-          variantlib generate-index-json -d combined-variants/
-          echo "Generated index files:"
-          ls combined-variants/
-
-      - name: Upload wheels and variant index to OBS
-        env:
-          OBS_ACCESS_KEY: ${{ secrets.OBS_ACCESS_KEY_ID }}
-          OBS_SECRET_KEY: ${{ secrets.OBS_SECRET_ACCESS_KEY }}
-        run: |
-          pip install esdk-obs-python --quiet
-          python3 - <<'EOF'
-          import os, glob
-          from obs import ObsClient
-          OBS_BUCKET = 'ascend-artifcat-packages'
-          OBS_PATH = 'pypi/packages/ascend/repos/pypi/variant/deep-ep'
-          client = ObsClient(
-              access_key_id=os.environ['OBS_ACCESS_KEY'],
-              secret_access_key=os.environ['OBS_SECRET_KEY'],
-              server='https://obs.cn-north-4.myhuaweicloud.com'
-          )
-          files = glob.glob('combined-variants/*.whl') + glob.glob('combined-variants/*.json')
-          for file in files:
-              filename = os.path.basename(file)
-              resp = client.putFile(OBS_BUCKET, f'{OBS_PATH}/{filename}', file)
-              if resp.status < 300:
-                  print(f'Uploaded: {filename}')
-              else:
-                  raise Exception(f'Failed to upload {filename}: {resp.errorMessage}')
-          EOF

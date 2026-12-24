@@ -37,6 +37,7 @@ jobs:
           df -h /
           git -C deepgemm-src submodule status
           image="swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann/cann@sha256:${{ matrix.digest }}"
+          echo "Building $(git rev-parse HEAD) on $(uname -m) with $image"
           docker pull "$image"
           docker run --rm -i -v "$PWD:/src" -w /src "$image" bash -se <<'BUILD'
           export DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PIP_INDEX_URL=https://pypi.org/simple
@@ -90,7 +91,7 @@ jobs:
           PY
           sha256sum /src/output/*.whl
           BUILD
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: wheel-${{ matrix.arch }}
           path: output/*.whl

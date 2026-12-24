@@ -3,13 +3,14 @@ import io
 import json
 import sqlite3
 import statistics
+import sys
 import tempfile
 import zipfile
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
-for name, arms in json.loads(Path("capture2.json").read_text()).items():
+for name, arms in json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else "capture2.json").read_text()).items():
     p50 = {label: statistics.median(times) for label, times in arms.items()}
     assert all(len(samples) == 30 for samples in arms.values())
     print(name, p50, f"{1 - p50['after'] / p50['before']:.1%} lower")

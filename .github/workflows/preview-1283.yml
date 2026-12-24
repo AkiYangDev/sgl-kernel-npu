@@ -1,0 +1,98 @@
+name: Build DeepGEMM preview for PR 1283
+on:
+  push:
+    branches: [preview/dg-1283-368e8d7]
+permissions:
+  contents: read
+jobs:
+  preview:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+            digest: 804212b9c396c4c83c0bf6b2d7cbb74bf2404b2348b3bac7639342bff61a5f63
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+            digest: 601d98625a79b9d9644b574d5aaacc0190c6133c420dd64cc5b12d052fca52ce
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 368e8d73765494e465aef2f8ad8dc3139a4fe184
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: baimangmang3/DeepGEMM-Ascend-public
+          ref: a86a44ca72e266bc5b4ad2605da2b48f22d038b8
+          path: deepgemm-src
+          submodules: true
+          persist-credentials: false
+      - name: Build with the P250 release image and verify the installed wheel
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          df -h /
+          git -C deepgemm-src submodule status
+          image="swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann/cann@sha256:${{ matrix.digest }}"
+          docker pull "$image"
+          docker run --rm -i -v "$PWD:/src" -w /src "$image" bash -se <<'BUILD'
+          export DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 PIP_INDEX_URL=https://pypi.org/simple
+          git config --global --add safe.directory /src/deepgemm-src
+          apt-get update -o Acquire::Retries=2
+          apt-get install -y --no-install-recommends build-essential libdw-dev git
+          python3 -m pip install setuptools wheel packaging pybind11 pyyaml decorator scipy attrs psutil
+          python3 -m pip install 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+          python3 -m pip install "https://mirrors.huaweicloud.com/ascend/repos/pypi/nightly/torch-npu/torch_npu-2.15.0.dev20261120-cp312-cp312-manylinux_2_28_$(uname -m).whl"
+          python3 -m pip list | grep torch
+          python3 -m pip install tree-sitter==0.25.2 tree-sitter-cpp==0.23.4
+          # DeepJIT needs C++20 <format>. Prefer the native CANN compiler on ARM.
+          hcc="$ASCEND_HOME_PATH/tools/hcc"
+          target="$(uname -m)-target-linux-gnu"
+          if [[ -x "$hcc/bin/$target-g++" ]]; then
+            export CC="$hcc/bin/$target-gcc" CXX="$hcc/bin/$target-g++"
+            export LD_LIBRARY_PATH="$hcc/$target/lib64:${LD_LIBRARY_PATH:-}"
+          elif ! g++ -std=c++20 -x c++ -fsyntax-only - <<< '#include <format>'; then
+            apt-get install -y software-properties-common
+            add-apt-repository -y ppa:ubuntu-toolchain-r/test
+            apt-get install -y g++-13
+            export CC=gcc-13 CXX=g++-13
+          fi
+
+          export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:$ASCEND_HOME_PATH/devlib"
+          TORCH_DEVICE_BACKEND_AUTOLOAD=0 python3 .github/scripts/build_deepgemm.py deepgemm-src output
+
+          # Import from a clean install, outside both source trees.
+          check_dir="$(mktemp -d)"
+          python3 -m pip install --no-deps --target "$check_dir" output/sgl_deepgemm_ascend-*.whl
+          cd "$check_dir"
+          TORCH_DEVICE_BACKEND_AUTOLOAD=1 python3 - <<'PY'
+          import inspect
+          import platform
+          from pathlib import Path
+
+          import deep_gemm as dg
+
+          package = Path(dg.__file__).parent
+          assert package == Path.cwd() / "deep_gemm"
+          assert dg.SymmBuffer is dg.mega.inference.SymmBuffer
+          assert callable(dg.SymmBuffer.transform_weights)
+          assert callable(dg.transform_weights_for_mega_moe)
+          assert callable(dg.mega_mhc)
+          for kernel in ("mega_mhc", "mega_moe"):
+              assert (package / "include" / "deep_gemm" / f"{kernel}.hpp").is_file()
+          for arg in ("shared_routed_post_scale", "num_ai_cores"):
+              assert arg in inspect.signature(dg.fp8_fp4_mega_moe).parameters
+              assert arg in dg._C.fp8_fp4_mega_moe.__doc__
+          print("DeepGEMM import OK", platform.machine(), dg.__version__)
+          PY
+          sha256sum /src/output/*.whl
+          BUILD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.arch }}
+          path: output/*.whl
+          if-no-files-found: error
+

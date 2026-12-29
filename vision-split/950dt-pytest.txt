@@ -1,0 +1,31 @@
+build
+PASS: Native package built and staged; no NPU execution or wheel build
+PASS: wheel matches this build's native operator manifest and Torch library; NPU tests still required
+
+test
+PR example passed
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.add_rmsnorm [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/utils/common.py:107: multimodal.add_rmsnorm [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/operators/multimodal/test_packed_silu_mul.py:93: requires two NPUs
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.resample_rows_u8 [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [3] src/tests/python/utils/common.py:107: multimodal.resample_rows_u8 [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [8] src/tests/python/utils/common.py:107: multimodal.transpose_vision_groups [impl=auto] does not support generation=arch35; supported generations=['arch22']
+44 passed, 23 skipped in 13.56s
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.add_rmsnorm [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/utils/common.py:107: multimodal.add_rmsnorm [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/operators/multimodal/test_packed_silu_mul.py:93: requires two NPUs
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.resample_rows_u8 [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [3] src/tests/python/utils/common.py:107: multimodal.resample_rows_u8 [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [8] src/tests/python/utils/common.py:107: multimodal.transpose_vision_groups [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+44 passed, 23 skipped in 4.10s
+37 passed, 28 skipped, 2 deselected in 2.82s
+
+bench
+2 streams, 6 changed-input replays OK
+
+caller
+SKIPPED [1] test/registered/npu/accuracy/test_npu_vision_blocks.py:99: Only 910C exchanges native K/V
+SKIPPED [1] test/registered/npu/accuracy/test_npu_vision_blocks.py:394: Only the 910C path uses grouped vision projections
+SKIPPED [1] test/registered/npu/accuracy/test_npu_vision_blocks.py:487: Only 910C exchanges attention heads
+SKIPPED [1] test/registered/npu/accuracy/test_npu_vision_blocks.py:442: Only 910C exchanges projected K/V
+16 passed, 4 skipped, 17 warnings, 19 subtests passed in 19.02s

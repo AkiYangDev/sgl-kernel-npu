@@ -1,0 +1,20 @@
+build
+PASS: Native package built and staged; no NPU execution or wheel build
+PASS: wheel matches this build's native operator manifest and Torch library; NPU tests still required
+
+test
+PR example passed
+67 passed, 1 warning in 17.14s
+67 passed, 1 warning in 3.12s
+56 passed, 9 skipped, 2 deselected in 1.24s
+
+bench
+2 streams, 6 changed-input replays OK
+
+caller
+SKIPPED [1] test/registered/npu/accuracy/test_npu_vision_blocks.py:552: Only Ascend 950 reprojects the remote KV rows
+19 passed, 1 skipped, 17 warnings, 21 subtests passed in 18.67s
+
+profiling
+17 passed, 50 deselected, 7 warnings in 97.43s (0:01:37)
+17 passed, 50 deselected, 7 warnings in 100.48s (0:01:40)

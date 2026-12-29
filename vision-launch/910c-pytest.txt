@@ -1,0 +1,4 @@
+  /usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_device.py:122: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+60 passed, 1 warning in 28.42s
+  /usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_device.py:122: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+58 passed, 2 deselected, 1 warning in 2.41s

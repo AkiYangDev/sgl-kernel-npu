@@ -1,0 +1,6 @@
+88 passed, 1 warning in 11.34s
+PR example passed
+60 passed, 7 deselected, 1 warning in 16.04s
+67 passed, 1 warning in 3.10s
+67 passed, 1 warning in 3.31s
+51 passed, 9 skipped, 7 deselected in 1.44s

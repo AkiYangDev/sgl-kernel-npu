@@ -1,0 +1,23 @@
+88 passed, 1 warning in 3.31s
+PR example passed
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.add_rmsnorm [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/utils/common.py:107: multimodal.add_rmsnorm [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.resample_rows_u8 [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [3] src/tests/python/utils/common.py:107: multimodal.resample_rows_u8 [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [8] src/tests/python/utils/common.py:107: multimodal.transpose_vision_groups [impl=auto] does not support generation=arch35; supported generations=['arch22']
+38 passed, 22 skipped, 7 deselected in 9.69s
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.add_rmsnorm [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/utils/common.py:107: multimodal.add_rmsnorm [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/operators/multimodal/test_packed_silu_mul.py:99: requires two NPUs
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.resample_rows_u8 [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [3] src/tests/python/utils/common.py:107: multimodal.resample_rows_u8 [impl=auto] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [8] src/tests/python/utils/common.py:107: multimodal.transpose_vision_groups [impl=auto] does not support generation=arch35; supported generations=['arch22']
+44 passed, 23 skipped in 3.57s
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.add_rmsnorm [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/utils/common.py:107: multimodal.add_rmsnorm [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [1] src/tests/python/operators/multimodal/test_packed_silu_mul.py:99: requires two NPUs
+SKIPPED [5] src/tests/python/utils/common.py:86: multimodal.resample_rows_u8 [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [3] src/tests/python/utils/common.py:107: multimodal.resample_rows_u8 [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+SKIPPED [8] src/tests/python/utils/common.py:107: multimodal.transpose_vision_groups [impl=torch_native] does not support generation=arch35; supported generations=['arch22']
+44 passed, 23 skipped in 3.94s
+32 passed, 28 skipped, 7 deselected in 2.95s

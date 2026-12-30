@@ -53,3 +53,17 @@ Normalization uses 1,024 channels. The 512-row case uses the split path. Each re
 On 36 grids, 18 selected a fused reduction and 18 used the split path. Both epsilons and in-place residual reuse matched the native reference for 322,021,376 BF16 normalized elements. Both transpose directions matched for 11 power-of-two widths from 1 through 1,024. Signed filters with 1, 8, 16, 22, 30 and 31 fractional bits matched an independent CPU int64 reference.
 
 The operator run also changes the input before replay for 512, 1,564, 2,148 and 8,580 rows. Both cold and warm captures matched the native outputs.
+
+## Grid selection cost
+
+Run `python3 selector.py` with one visible device. The [script](selector.py) writes `selector-run.json`. [Original samples](selector.json) came from the same environment as the resize run, using the same installed wheel. The follow-up at [1874f96d](https://github.com/AkiYangDev/sgl-kernel-npu/commit/1874f96d129396ec5b8aa2dc5b18803853367fb6) changes only tests compared with the revision above.
+
+After five warmup calls per shape, alternate 21 pairs of single, synchronized calls. Clear only the reduction selector cache before the miss, outside the timed region. Each call includes a final device synchronization. Inputs, output buffers, compiled kernels and sample generation stay warm. Both BF16 outputs match the PyTorch reference at zero tolerance. These measurements exclude JIT compilation and do not measure server cold start.
+
+| Rows × 1,024 channels | Selected path | Cache miss (µs) | Cache hit (µs) |
+| ---: | --- | ---: | ---: |
+| 1,564 | Fused | 200.36 | 64.10 |
+| 8,580 | Fused | 236.06 | 86.45 |
+| 512 | Split | 229.11 | 103.14 |
+
+The first eligible direct call probes a full FP32 grid and reads 64 row means back to the host. At 8,580 rows the grid alone holds 33.52 MiB. A cached split decision avoids probing again, but the split implementation still writes the FP32 squares for the mean. Per-call synchronization makes these numbers different from the batched eager timings above.

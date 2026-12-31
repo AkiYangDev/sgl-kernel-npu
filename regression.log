@@ -1,0 +1,69 @@
+Thu Dec 31 11:50:45 AM UTC 2026
+	Aicore Count                   : 28
+Kernel package and DeepGEMM
+sgl_deepgemm_ascend-0.1.6+sgl.ee7cdcca806a.torch2.13.0.cann92.nosyrk.dist-info
+Testing gate d674f4f747fbd4bc836d008c845b4efaff4a1966
+PASS lazy import 0.1.6+sgl.ee7cdcca806a.torch2.13.0.cann92.nosyrk 2.13.0+cpu 2.13.0.post1+dev20261216 28
+E   AssertionError: output[0]: Tensor-likes are not equal!
+E   Mismatched elements: 12 / 42 (28.6%)
+FAILED tests/python/operators/moe/test_bf16_mega_gate.py::test_bf16_mega_gate[auto-vs-torch_native-mixed-fixed-image-padding]
+1 failed, 5 deselected, 1 warning in 12.10s
+PASS incorrect replica multiplier detected, original source restored
+......
+6 passed, 1 warning in 23.96s
+PASS MegaGate example
+Testing moe 3a877b048aca6f63f0ece649b4bfc2078ea846f2
+28 True
+PASS MegaMoE example
+<frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+[W1231 11:52:18.609290010 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:52:22.878203560 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+DeepGEMM MegaMoE matched the BF16 reference exactly
+.<frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+[W1231 11:52:45.164064650 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:52:50.032827110 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+[W1231 11:53:02.057561880 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:02.120085090 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:02.314870600 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:03.733184590 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:03.766677070 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:03.781743400 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:03.860035470 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/tmp/moe/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+DeepGEMM MegaMoE matched the BF16 reference exactly
+.
+2 passed in 77.49s (0:01:17)
+Testing both 9b141a4ec0beb1ae165837b0627ffcb8f58dda84
+....<frozen runpy>:128: RuntimeWarning: 'torch.distributed.run' found in sys.modules after import of package 'torch.distributed', but prior to execution of 'torch.distributed.run'; this may result in unpredictable behaviour
+[W1231 11:53:39.697385890 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1231 11:53:43.012454180 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/tmp/both/tests/python/operators/moe/deepgemm_mega_moe_worker.py:112: UserWarning: Cannot create tensor with internal format while allow_internal_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:406.)
+  down[..., 0].copy_(torch.nn.functional.one_hot(columns, h).to(torch.int8) * 2)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+DeepGEMM MegaMoE matched the BF16 reference exactly
+.
+5 passed, 3 deselected, 1 warning in 20.78s
+PASS completed
+Thu Dec 31 11:53:54 AM UTC 2026
